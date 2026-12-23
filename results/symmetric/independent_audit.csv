@@ -1,0 +1,17 @@
+dataset,learner,stable_node_point_checks,witnesses_checked,residual_error_bound
+cora,logistic,9490,10,1.0096833652207807e-10
+cora,mlp,8723,10,1.0180720616195841e-10
+citeseer,logistic,9997,10,1.015798473640416e-10
+citeseer,mlp,9425,10,1.0226929586233382e-10
+pubmed,logistic,10634,10,1.0607514039074886e-10
+pubmed,mlp,10478,10,1.0821831491748526e-10
+amazon_electronics_photo,logistic,11349,10,1.0046247384832153e-10
+amazon_electronics_photo,mlp,11128,10,1.0209532391437506e-10
+amazon_electronics_computers,logistic,9776,10,1.010828844884615e-10
+amazon_electronics_computers,mlp,9841,10,1.024061537799483e-10
+ms_academic_cs,logistic,11960,10,1.0269132471045661e-10
+ms_academic_cs,mlp,12103,10,1.0556542312235564e-10
+amazon_ratings,logistic,7293,10,1.0154653467873189e-10
+amazon_ratings,mlp,7956,10,1.0369876960156392e-10
+roman_empire,logistic,6344,10,1.0271817015409121e-10
+roman_empire,mlp,8372,10,1.0449690285009297e-10

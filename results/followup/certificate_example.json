@@ -1,0 +1,69 @@
+{
+  "neighbors": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "scores": [
+    [
+      "79/153",
+      "74/153"
+    ],
+    [
+      "178/459",
+      "281/459"
+    ],
+    [
+      "3/4",
+      "1/4"
+    ]
+  ],
+  "claims": [
+    {
+      "node": 0,
+      "class": 0,
+      "interval": [
+        "0",
+        "1/4"
+      ],
+      "result": "invariant"
+    },
+    {
+      "node": 0,
+      "class": 0,
+      "interval": [
+        "0",
+        "3/8"
+      ],
+      "result": "tie"
+    },
+    {
+      "node": 0,
+      "class": 0,
+      "interval": [
+        "1/4",
+        "3/4"
+      ],
+      "result": "negative"
+    },
+    {
+      "node": 0,
+      "class": 0,
+      "interval": [
+        "1/2",
+        "1/2"
+      ],
+      "result": "negative"
+    }
+  ]
+}

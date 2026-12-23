@@ -1,0 +1,3 @@
+dataset,learner,seed,node,witness,upper,grid9_lower,grid33_lower,methods
+citeseer,logistic,79,1153,0.80859375,-1.6391337144094905e-05,6.755537382796549e-05,-1.639149313420463e-05,grid9_floor0;grid9_floor5e-05
+roman_empire,mlp,76,12880,0.80859375,-4.6142360937723163e-05,5.5176856294636416e-05,-4.6142439620783244e-05,grid9_floor0;grid9_floor5e-05

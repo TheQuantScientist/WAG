@@ -1,0 +1,2 @@
+dataset,learner,seed,node,a,b,reference,witness,upper,grid9_lower,grid33_lower
+amazon_ratings,mlp,18,6228,0.890625,0.953125,0.90625,0.934814453125,-9.973774034105292e-06,6.582177598406783e-06,-1.5237473475325522e-05

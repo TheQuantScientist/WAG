@@ -1,0 +1,778 @@
+% Standalone appendix with the embedded IJCAI 2027 style from main.tex.
+\begin{filecontents*}{ijcai27.sty}
+\typeout{Conference Style, version of November 2018}
+
+% All bug reports should be directed to proceedings@ijcai.org
+% The following comments are from the original ijcai97.sty
+
+% The current two-column conference style.
+% Heavily adapted from the IJCAI-89 original style.
+% Fixes from various people incorporated up to the IJCAI-95 style.
+% Some major changes for the IJCAI-2018 edition
+
+% To use, place in a file called conference.sty, or whatever your conference
+% is called, in the TeX search path.  (Placing it in the same directory as
+% the paper should also work.) 
+
+% Prepared by Peter F. Patel-Schneider, 
+% liberally using the ideas of
+% other style hackers, including Barbara Beeton.
+% This style is NOT guaranteed to work.  It is provided in the hope
+% that it will make the preparation of papers easier.
+%
+% The preparation of this file was supported by Schlumberger Palo Alto
+% Research, AT\&T Bell Laboratories, AAAI, and Morgan Kaufmann Publishers.
+%
+% \pubnote added by J. Scott Penberthy
+
+% These instructions can be modified and used in other conferences as long
+% as credit to the authors and supporting agencies is retained, this notice
+% is not changed, and further modification or reuse is not restricted.
+%
+% If you are organizing a conference, and want to use this file, you should
+% appoint a contact person to handle any problems!
+%
+% If you are using this file for the preparation of papers for a
+% conference that supplied you with this file, you should contact the
+% organizers of the conference if you have any problems.  They should have
+% much more information than I have.
+
+% There are undoubtably bugs in this style.  If you make bug fixes,
+% improvements, etc.  please let us know at proceedings@ijcai.org.
+
+% NOTE:  Some laser printers have a serious problem printing TeX output.
+% These printing devices, commonly known as ``write-white'' laser
+% printers, tend to make characters too light.  To get around this
+% problem, a darker set of fonts must be created for these devices.
+
+% Physical page layout
+\twocolumn \flushbottom \sloppy
+% Note that TeX has built-in 1-inch top and left margins.
+\setlength\topmargin{-0.25in} 
+\setlength\oddsidemargin{-0.25in}
+\setlength\evensidemargin{-0.25in}
+\setlength\textheight{9.0in}
+\setlength\textwidth{7.0in}
+\setlength\columnsep{0.25in}  
+
+% No pages numbers or other headers or footers
+\setlength\headheight{0pt}   \setlength\headsep{0pt}
+%\setlength\footheight{0pt}   \setlength\footskip{0pt}
+\thispagestyle{empty}        \pagestyle{empty}
+
+% jsp added:
+\def\pubnote#1{\thispagestyle{myheadings}
+\markboth{#1}{#1}
+\def\thepage{}
+}
+
+% Less leading in most fonts (due to the narrow columns)
+% The choices were between 1-pt and 1.5-pt leading
+% \def\@normalsize{\@setsize\normalsize{11pt}\xpt\@xpt} % 10 point on 11
+% \def\small{\@setsize\small{10pt}\ixpt\@ixpt}          % 9 point on 10
+% \def\footnotesize{\@setsize\footnotesize{10pt}\ixpt\@ixpt} % 9 point on 10
+% \def\scriptsize{\@setsize\scriptsize{8pt}\viipt\@viipt}       % 7 point on 8
+% \def\tiny{\@setsize\tiny{7pt}\vipt\@vipt}             % 6 point on 7
+% \def\large{\@setsize\large{12pt}\xipt\@xipt}          % 11 point on 12
+% \def\Large{\@setsize\Large{14pt}\xiipt\@xiipt}                % 12 point on 14
+% \def\LARGE{\@setsize\LARGE{16pt}\xivpt\@xivpt}                % 14 point on 16
+% \def\huge{\@setsize\huge{20pt}\xviipt\@xviipt}                % 17 point on 20
+% \def\Huge{\@setsize\Huge{23pt}\xxpt\@xxpt}            % 20 point on 23
+
+% latex2e compatibility mode hack - kek@cs.brown.edu 11/10/98
+\def\@normalsize{\@setsize\normalsize{11pt}\xpt\@xpt}   % 10 point on 11
+\def\normalsize{\@setsize\normalsize{11pt}\xpt\@xpt}   % 10 point on 11
+\def\small{\@setsize\small{10pt}\ixpt\@ixpt}            % 9 point on 10
+\def\footnotesize{\@setsize\footnotesize{10pt}\ixpt\@ixpt} % 9 point on 10
+\def\scriptsize{\@setsize\scriptsize{8pt}\viipt\@viipt} % 7 point on 8
+\def\tiny{\@setsize\tiny{7pt}\vipt\@vipt}               % 6 point on 7
+\def\large{\@setsize\large{12pt}\xipt\@xipt}            % 11 point on 12
+\def\Large{\@setsize\Large{14pt}\xiipt\@xiipt}          % 12 point on 14
+\def\LARGE{\@setsize\LARGE{16pt}\xivpt\@xivpt}          % 14 point on 16
+\def\huge{\@setsize\huge{20pt}\xviipt\@xviipt}          % 17 point on 20
+\def\Huge{\@setsize\Huge{23pt}\xxpt\@xxpt}              % 20 point on 23
+
+
+% Paragraphs
+\parindent 1em
+\parskip 0pt plus 1pt
+
+% Title stuff, taken from deproc.
+\newlength\titlepad \setlength\titlepad{0in}
+\newlength\titlebox \setlength\titlebox{2.25in}
+\def\maketitle{\par
+ \begingroup % to make the footnote style local to the title
+   \def\thefootnote{\fnsymbol{footnote}}
+   \def\@makefnmark{$^{\@thefnmark}$}
+   \twocolumn[\@maketitle] \@thanks
+ \endgroup
+ \setcounter{footnote}{0}
+ \let\maketitle\relax \let\@maketitle\relax
+ \gdef\@thanks{}\gdef\@author{}\gdef\@title{}\let\thanks\relax}%
+%
+\def\@maketitle{%
+    \newsavebox{\titlearea}
+    \sbox{\titlearea}{
+        \let\footnote\thanks\relax
+        \vbox{
+            \hsize\textwidth \linewidth\hsize%
+            \vskip 0.5in%
+            \centering%
+            {\LARGE\bf \@title \par}%
+            \vskip 0.1in%
+            {%
+                \def\and{\unskip\thinspace{\rm ,}\enspace}%
+                \def\And{\unskip\enspace{\rm and}\enspace}%
+                \def\affiliations{%
+                    \egroup\par\Large\bgroup\rm%
+                }%
+                \def\emails{%
+                    \egroup\par\Large\bgroup\rm%
+                }%
+                \bgroup\Large\bf\@author\egroup%%
+            }%
+            \vskip 0.2in%
+        }
+    }
+
+    \newlength\actualheight
+    \settoheight{\actualheight}{\usebox{\titlearea}}
+       
+    \ifdim\actualheight>\titlebox
+        \setlength{\titlebox}{\actualheight}
+    \fi
+    %\setlength{\titlepad}{\dimexpr\titlepad+\titlepad\relax}
+       
+    \setcounter{footnote}{0}
+    \vbox to \titlebox {
+        \def\thanks##1{\footnotemark}\relax
+        \hsize\textwidth \linewidth\hsize%
+            \vskip 0.5in%
+            \centering%
+            {\LARGE\bf \@title \par}%
+            \vskip 0.2in plus 4fil minus 0.1in%
+            {%
+                \def\and{\unskip\thinspace{\rm ,}\enspace}%
+                \def\And{\unskip\enspace{\rm and}\enspace}%
+                \def\affiliations{
+                    \egroup%
+                    \vskip 0.05in minus 0.05in%
+                    \par\bgroup\Large\rm%
+                }
+                \def\emails{
+                    \egroup%
+                    \vskip 0.05in minus 0.05in%
+                    \par\bgroup\Large\rm%
+                }
+                \bgroup\Large\bf\@author\egroup%
+            }%
+            \vskip 0.3in plus 8fil minus 0.1in
+    }
+}
+\renewenvironment{abstract}{\centerline{\Large\bf
+Abstract}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}
+
+% Sections with less space
+\def\section{\@startsection{section}{1}{\z@}{-10pt plus
+    -3pt minus -2pt}{4pt plus 2pt minus 1pt}{\Large\bf\raggedright}}
+\def\subsection{\@startsection{subsection}{2}{\z@}{-8pt plus
+    -2pt minus -2pt}{3pt plus 2pt minus 1pt}{\large\bf\raggedright}}
+\def\subsubsection{\@startsection{subsubsection}{3}{\z@}{-6pt plus
+   -2pt minus -1pt}{1pt plus 1pt minus 1pt}{\normalsize\bf\raggedright}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-4pt plus
+   -2pt minus -1pt}{-1em}{\normalsize\bf}}
+\setcounter{secnumdepth}{2} % Don't number subsubsections
+
+% Footnotes
+\footnotesep 6.65pt \skip\footins 9pt plus 4pt minus 2pt
+\def\footnoterule{\kern-3pt \hrule width 5pc \kern 2.6pt }
+\setcounter{footnote}{0}
+
+% Illustrations (floats)
+\floatsep 12pt plus 2pt minus 2pt
+\textfloatsep 16pt plus 2pt minus 4pt
+\intextsep 12pt plus 2pt minus 2pt
+\dblfloatsep 12pt plus 2pt minus 2pt
+\dbltextfloatsep 18pt plus 2pt minus 4pt
+
+% Displays
+\abovedisplayskip 7pt plus2pt minus5pt%
+\belowdisplayskip \abovedisplayskip
+\abovedisplayshortskip  0pt plus3pt%   
+\belowdisplayshortskip  4pt plus3pt minus3pt%
+
+% Lists
+\leftmargini 2em
+\leftmarginii 2em
+\leftmarginiii 1em 
+\leftmarginiv 0.5em
+\leftmarginv 0.5em 
+\leftmarginvi 0.5em
+
+\leftmargin\leftmargini
+\labelsep 5pt
+\labelwidth\leftmargini\advance\labelwidth-\labelsep
+
+\def\@listI{\leftmargin\leftmargini 
+\parsep 2pt plus 1pt minus 0.5pt%
+\topsep 4pt plus 1pt minus 2pt%
+\itemsep 2pt plus 1pt minus 0.5pt%
+\partopsep 1pt plus 0.5pt minus 0.5pt}
+
+\let\@listi\@listI
+\@listi 
+
+\def\@listii{\leftmargin\leftmarginii
+   \labelwidth\leftmarginii\advance\labelwidth-\labelsep
+   \parsep 1pt plus 0.5pt minus 0.5pt
+   \topsep 2pt plus 1pt minus 0.5pt
+   \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+    \labelwidth\leftmarginiii\advance\labelwidth-\labelsep
+    \parsep 0pt plus 1pt
+    \partopsep 0.5pt plus 0pt minus 0.5pt
+    \topsep 1pt plus 0.5pt minus 0.5pt 
+    \itemsep \topsep}
+\def\@listiv{\leftmargin\leftmarginiv
+     \labelwidth\leftmarginiv\advance\labelwidth-\labelsep}
+\def\@listv{\leftmargin\leftmarginv
+     \labelwidth\leftmarginv\advance\labelwidth-\labelsep}
+\def\@listvi{\leftmargin\leftmarginvi
+     \labelwidth\leftmarginvi\advance\labelwidth-\labelsep}
+
+% We're never going to need a table of contents, so just flush it to
+% save space --- suggested by drstrip@sandia-2
+%\def\addcontentsline#1#2#3{}
+
+
+%%%% named.sty
+
+\typeout{Named Citation Style, version of 30 November 1994}
+
+% This file implements citations for the ``named'' bibliography style.
+%  Place it in a file called named.sty in the TeX search path.  (Placing it
+% in the same directory as the LaTeX document should also work.)
+
+% Prepared by Peter F. Patel-Schneider, with the assistance of several,
+% since forgotten, LaTeX hackers.
+% This style is NOT guaranteed to work.  It is provided in the hope
+% that it will make the preparation of papers easier.
+%
+% There are undoubtably bugs in this style.  If you make bug fixes,
+% improvements, etc.  please let me know.  My e-mail address is:
+%       pfps@research.att.com
+
+% The preparation of this file was supported by Schlumberger Palo Alto
+% Research and AT\&T Bell Laboratories.
+
+% This file can be modified and used in other conferences as long
+% as credit to the authors and supporting agencies is retained, this notice
+% is not changed, and further modification or reuse is not restricted.
+
+% The ``named'' bibliography style creates citations with labels like
+%       \citeauthoryear{author-info}{year}
+% these labels are processed by the following commands:
+%       \cite{keylist}
+%               which produces citations with both author and year,
+%               enclosed in square brackets
+%       \shortcite{keylist}
+%               which produces citations with year only,
+%               enclosed in square brackets
+%       \citeauthor{key}
+%               which produces the author information only
+%       \citeyear{key}
+%               which produces the year information only
+
+\def\leftcite{\@up[}\def\rightcite{\@up]}
+
+\def\cite{\def\citeauthoryear##1##2{\def\@thisauthor{##1}%
+             \ifx \@lastauthor \@thisauthor \relax \else##1, \fi ##2}\@icite}
+\def\shortcite{\def\citeauthoryear##1##2{##2}\@icite}
+
+\def\citeauthor{\def\citeauthoryear##1##2{##1}\@nbcite}
+\def\citeyear{\def\citeauthoryear##1##2{##2}\@nbcite}
+
+% internal macro for citations with [] and with breaks between citations
+% used in \cite and \shortcite
+\def\@icite{\leavevmode\def\@citeseppen{-1000}%
+ \def\@cite##1##2{\leftcite\nobreak\hskip 0in{##1\if@tempswa , ##2\fi}\rightcite}%
+ \@ifnextchar [{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+% internal macro for citations without [] and with no breaks
+% used in \citeauthor and \citeyear
+\def\@nbcite{\leavevmode\def\@citeseppen{1000}%
+ \def\@cite##1##2{{##1\if@tempswa , ##2\fi}}%
+ \@ifnextchar [{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+
+% don't box citations, separate with ; and a space
+% also, make the penalty between citations a parameter, 
+% it may be a good place to break
+\def\@citex[#1]#2{%
+  \def\@lastauthor{}\def\@citea{}%
+  \@cite{\@for\@citeb:=#2\do
+    {\@citea\def\@citea{;\penalty\@citeseppen\ }%
+     \if@filesw\immediate\write\@auxout{\string\citation{\@citeb}}\fi
+     \@ifundefined{b@\@citeb}{\def\@thisauthor{}{\bf ?}\@warning
+       {Citation `\@citeb' on page \thepage \space undefined}}%
+     {\csname b@\@citeb\endcsname}\let\@lastauthor\@thisauthor}}{#1}}
+
+% raise the brackets in bibliography labels
+\def\@biblabel#1{\def\citeauthoryear##1##2{##1, ##2}\@up{[}#1\@up{]}\hfill}
+
+\def\@up#1{\leavevmode\raise.2ex\hbox{#1}}
+
+% Optional changes
+
+%%%% use parentheses in the reference list and citations
+%\def\leftcite{(}\def\rightcite{)}
+%\def\@biblabel#1{\def\citeauthoryear##1##2{##1, ##2}(#1)\hfill}
+
+%%%% no key in the reference list
+%\def\@lbibitem[#1]#2{\item\if@filesw 
+%      { \def\protect##1{\string ##1\space}\immediate
+%        \write\@auxout{\string\bibcite{#2}{#1}}}\fi\ignorespaces}
+%\def\thebibliography#1{\section*{References\@mkboth
+%  {REFERENCES}{REFERENCES}}\list
+%  {}{\labelwidth 0pt\leftmargin\labelwidth \itemsep 0.5ex}
+%    \def\newblock{\hskip .11em plus .33em minus .07em}
+%    \sloppy\clubpenalty4000\widowpenalty4000
+%    \sfcode`\.=1000\relax}
+\end{filecontents*}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+\usepackage{ijcai27}
+\usepackage{times}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{xcolor}
+\usepackage{tabularx,colortbl}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[left]{lineno}
+\setlength{\linenumbersep}{4pt}
+\linenumbers
+\urlstyle{same}
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.1)
+}
+
+\definecolor{studyInk}{RGB}{35,49,64}
+\definecolor{studyTableHead}{RGB}{232,239,244}
+\definecolor{studyTableFocus}{RGB}{232,245,241}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\studytableformat}{%
+  \small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}%
+  \arrayrulecolor{studyInk!50}}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\Diff}{\mathcal{D}}
+\newcommand{\holdout}{\mathcal{H}}
+
+\title{Technical Appendix\\
+  When Are Graph Diffusion Predictions Invariant?\\
+  Sharp Limits and Continuous Certificates}
+\author{Anonymous Authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The main paper certifies when individual graph diffusion predictions
+are invariant over a continuous range of propagation strengths. This
+appendix tests what those certificates can establish about accuracy,
+inference cost, and score storage on 128 fresh fits across eight graphs.
+On 131,072 held-out decisions, allowing certified labels to vary across
+cells raises the certified worst-case accuracy floor from 65.65\% to
+67.63\%, with a 67.71\% upper bound. Of 84 fits certified to lose at most
+one accuracy point from the reference, 10 exhibit a class recall loss of
+more than five points. A rollout guided by continuous certificates saves
+31.48\% of sparse propagation rounds and meets both held-out targets on
+95 of 122 changed fits. Auditing specific decoded arrays certifies label
+agreement for 92.24\% of decisions at 8 bits and 91.89\% at 6 bits across
+the full bands. Independent sparse solves agree on all 131,394 checked
+label comparisons. Together these results show how the main paper's
+certificates can screen configuration changes for aggregate accuracy,
+per-class recall, and label preservation under score quantization.
+\end{abstract}
+
+\section{Evaluation protocol}
+
+The main paper uses certification to determine which individual labels survive
+changes in propagation strength. Here a frozen classifier faces two operational
+changes. A maintainer may lower the propagation strength to reduce the number
+of iterations, or store its encoder scores at lower precision. Before making
+either change, the maintainer can audit a labeled cohort for a minimum accuracy
+and track which predictions are guaranteed to stay fixed.
+
+We use eight split seeds (132--139) for each of two frozen encoders, logistic
+regression and a 64-unit MLP, on each of the eight graph benchmarks in
+Table~\ref{tab:floor}. This gives 128 graph--encoder--seed fits, 131,072 held-out
+decisions, and 65,536 validation decisions. Each fit uses 20 labeled training
+nodes per class. Its 512 validation nodes and 1,024 held-out nodes are disjoint
+from each other and from training. Different splits may reuse nodes. Adjacent
+nodes share a graph throughout training and audit.
+
+On each fit, we probe the strengths $16/64,\ldots,62/64$ on validation. We
+select the strength $t_0$ with the highest certified correct count, breaking
+ties by proximity to $7/8$ and then by smaller strength. We extend from $t_0$
+through neighboring probes whose counts are within one accuracy point of its
+count, and use the endpoints as the closed band $I=[a,b]$. Unresolved point
+labels contribute zero to the selection count. Across 3,080,192 validation
+point comparisons, there were 21 unresolved labels. The median selected band
+width was $0.1171875$, with three singleton bands. Every continuous result
+below uses the main paper's padded rebased bounds with a 256-hop cache and
+Bernstein degrees from $\{6,12,24,48\}$ selected by the same interval rule.
+
+\section{An accuracy floor on a continuous interval}
+
+\begin{table}[!t]
+\centering
+\caption{Held-out accuracy (\%). Each graph contributes 16 fits. The final
+two columns bracket the average of the within-fit minimum accuracies over
+the validation-selected bands.}\label{tab:floor}
+\studytableformat
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.29\columnwidth}*{4}{Y}@{}}
+\toprule
+\rowcolor{studyTableHead}
+\textbf{Graph} & \textbf{Ref. lower} & \textbf{Fixed floor}
+      & \textbf{Cell floor} & \textbf{Upper bound} \\
+Cora             & 77.20 & 74.38 & 76.44 & 76.53 \\
+CiteSeer         & 67.19 & 63.62 & 66.19 & 66.28 \\
+PubMed           & 76.37 & 73.50 & 75.57 & 75.67 \\
+Amazon Photo     & 85.89 & 83.13 & 85.26 & 85.40 \\
+Amazon Computers & 76.38 & 73.60 & 75.58 & 75.64 \\
+Coauthor CS      & 93.05 & 90.03 & 92.07 & 92.17 \\
+Amazon Ratings   & 24.29 & 20.82 & 23.49 & 23.58 \\
+Roman Empire     & 47.15 & 46.08 & 46.41 & 46.45 \\
+\rowcolor{studyTableFocus}
+All fits         & 68.44 & 65.65 & \textbf{67.63} & 67.71 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As a configuration changes, some nodes can become correct while others
+become incorrect. A single set of predictions certified invariant over the
+whole band ignores both groups. For a labeled cohort $\holdout$ of size $N$,
+let $\acc(t)$ be the fraction classified correctly at strength $t$. We
+cover $I$ by closed cells $I_j$ and permit different candidates on different
+cells. Let $C_j$ and $W_j$ count the certified correct and certified incorrect
+labels on $I_j$. For a point $s$ with a separate point audit, let $W(s)$
+count the certified incorrect labels there.
+
+\begin{proposition}[Empirical accuracy bracket]\label{prop:floor}
+For any nonempty set of audited points $S\subseteq I$,
+\[
+  \min_j \frac{C_j}{N}
+    \ \le\ \min_{t\in I}\acc(t)
+    \ \le\ \min_{s\in S}\left(1-\frac{W(s)}{N}\right).
+\]
+When each cell inherits the whole-band certificates, the cellwise floor
+is at least the whole-band fixed-label floor.
+\end{proposition}
+\begin{proof}
+For any $t\in I_j$, all $C_j$ labels are correct and all $W_j$ labels are
+incorrect. Every remaining label contributes between zero and one to the
+correct count, including at ties. Taking the minimum of the cellwise lower
+bounds covers $I$. The unknown minimum is below every point accuracy and
+thus below each audited point upper bound. Inheritance counts every
+certified whole-band correct label on every cell.
+\end{proof}
+
+\paragraph{Implementation and results.}
+The fixed-label floor credits held-out predictions at $t_0$ that are
+correct and certified unchanged on $I$ by the depth-eight audit. The
+cellwise floor reuses these certificates and their certified incorrect
+counterparts. On 32 equal dyadic cells, it proposes midpoint winners for
+the other nodes and makes a single rounded Bernstein check per cell.
+Singleton bands use one point. The same rounded audit checks remaining
+midpoint labels to compute the pointwise upper bound. All methods operate
+on the same frozen scores.
+
+The cellwise floor improves on 125 of 128 fits. The paired average gain
+is $1.98$ percentage points (95\% split-block bootstrap interval
+$[1.81,2.16]$), and the aggregate bracket is only $0.09$ points wide
+(Table~\ref{tab:floor}). The cellwise floor proves a drop of at most one
+point from reference accuracy on 84 of 128 held-out fits, up from 13 using
+the fixed-label floor. On 39 fits the pointwise upper bound proves that
+the full band exceeds this drop. Five fits remain undecided at this
+threshold. Thus a band chosen from validation probes still warrants
+separate audit against an explicit accuracy floor on a held-out cohort.
+
+\subsection{Per-class recall over the same bands}
+
+A service can require stable accuracy overall and also set a recall
+tolerance for individual classes. For a class $c$, restrict the cohort
+in Proposition~\ref{prop:floor} to nodes whose true label is $c$.
+The correct count divided by the size of this cohort is the recall
+of $c$. The same interval and point certificates therefore give a
+recall floor and an upper bound on the minimum recall. Computing both
+bounds reuses the existing certified labels and their midpoints.
+We audit each class with at least 64 held-out examples and use a
+five-point recall tolerance relative to its reference recall. A drop
+is certified when a midpoint upper bound is more than five points
+below the lower bound at the reference. A class passes when its
+continuous floor is within five points of the reference upper bound.
+
+Across 664 class--fit cohorts, the cellwise audit proves that every
+eligible class stays within the recall tolerance on 94 of 128 fits,
+up from 72 using the fixed-label floor. Within the 84 fits meeting
+the overall accuracy target, all eligible classes pass on 72 fits,
+at least one class fails on 10 fits, and two fits remain unresolved.
+Separate sparse solves confirm these recall losses in all 12 affected
+class--fit cohorts.
+For example, on Amazon Photo with logistic regression (seed 139),
+the aggregate accuracy drop is at most $0.59$ points throughout the
+band. Class 3 has at least 90 correct labels out of 110 at $t_0=0.8125$
+and at most 75 at $t=0.93359375$, a certified recall loss of at least
+$15/110$ of the cohort (approximately $13.64$ percentage points).
+A rollout with a per-class recall requirement would therefore reject
+this full band even though it meets the aggregate accuracy target.
+
+\section{A guarded change to a cheaper propagation setting}
+
+\begin{table}[!t]
+\centering
+\caption{Downshift replay on 128 fits. Both targets require at least
+95\% certified held-out label agreement and a certified held-out accuracy
+drop of at most one percentage point across the rollout path. The joint
+column counts only fits on which the policy moved. Rounds saved and label
+coverage are percentages.}\label{tab:rollout}
+\studytableformat
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.29\columnwidth}*{4}{Y}@{}}
+\toprule
+\rowcolor{studyTableHead}
+\textbf{Policy} & \textbf{Fits moved} & \textbf{Rounds saved}
+       & \textbf{Labels kept} & \textbf{Both targets} \\
+Validation left edge & 123 & 40.74 & 96.11 & 76/123 \\
+Nine-point guard & 123 & 34.75 & 97.05 & 91/123 \\
+\rowcolor{studyTableFocus}
+Continuous guard & 122 & 31.48 & \textbf{97.36} & \textbf{95/122} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Suppose a frozen classifier uses the restart fixed point with propagation
+strength $t_0$ and can move to $t\le t_0$. Under a fixed truncation tolerance,
+lowering $t$ reduces the number of sparse propagation rounds required by
+fixed-point iteration. We audit the whole path $[t,t_0]$, which also covers
+intermediate settings used when staging the change.
+
+\paragraph{Guard for finite inference.}
+Let $P$ denote row-stochastic propagation on the fixed unweighted graph,
+$X\in[0,1]^{n\times c}$ the stored scores, and
+$\Diff_t(X)=(1-t)(I-tP)^{-1}X$ the exact limit. Start the recurrence
+at $Z_0=X$ and iterate $Z_{k+1}=(1-t)X+tPZ_k$. Then
+\[
+  \|Z_K-\Diff_t(X)\|_\infty
+    \le t^K\|X-\Diff_t(X)\|_\infty \le t^K,
+\]
+where $\|\cdot\|_\infty$ denotes the entrywise maximum. Use the smallest
+integer $K(t)$ with $t^{K(t)}\le 10^{-6}$, checking this inequality with
+exact dyadic powers at all tested endpoints. For strengths between
+endpoints, the same definition of $K(t)$ applies.
+
+In binary64, let $u=2^{-53}$ and let $\Delta$ be the maximum row degree.
+The rounded row average on inputs in $[0,1]$ has absolute error at most
+$8(\Delta+2)u$ under the paper's walk-arithmetic assumptions. The
+two multiplications, subtraction for $1-t$, and addition in the update
+increase the per-round error to at most $32(\Delta+8)u$. Clipping to
+$[0,1]$ is nonexpansive about the exact update. Since the update is a
+$t$-contraction, the accumulated arithmetic error is bounded by
+$32(\Delta+8)K(t)u$. For $t\le t_0$, $K(t)\le K(t_0)$. The audit therefore
+requires each limit pairwise margin to exceed the outward-rounded guard
+\[
+  2\bigl[10^{-6}+32(\Delta+8)K(t_0)u\bigr].
+\]
+Each score has error at most the bracketed expression. Consequently a
+label certified with this guard is also the winner for clipped finite
+inference. Proposition~\ref{prop:floor} applies to the resulting finite
+predictions using this stronger threshold.
+
+\paragraph{Policy and results.}
+We partition $[a,t_0]$ into eight equal segments and visit them from
+$t_0$ toward~$a$. A candidate endpoint is eligible when prefix-wide
+certificates preserve at least 95\% of the validation labels and the
+minimum of the validation cell floors is within one accuracy point of
+the reference upper bound. The guarded policy takes the smallest
+eligible strength and stays at $t_0$ when no move qualifies. The
+nine-point guard uses the same candidate endpoints, thresholds, and
+pointwise numerical margins. It applies its two criteria at the probes
+on the prefix and selects the farthest eligible endpoint. The left-edge
+policy takes $a$, the leftmost eligible probe from band selection. We
+score all three policies on unseen held-out nodes using the same
+continuous auditor.
+
+The continuous guard saves 5,902 of 18,749 reference propagation
+rounds across the 128 fits (Table~\ref{tab:rollout}). It selects a
+higher strength than the nine-point guard on 25 fits. Its held-out
+coverage is higher by $0.31$ points (95\% split-block interval
+$[0.18,0.46]$) over the nine-point guard and by $1.25$ points
+($[0.91,1.57]$) over taking the left edge. The nine-point guard saves
+more rounds and comes close on held-out coverage. The continuous guard
+meets both held-out targets on the most fits and gives an explicit
+uniform guarantee on the validation cohort whenever it selects a move.
+We also ran clipped finite diffusion at the selected endpoints and at
+the reference on one seed per graph--encoder pair. These replays agreed
+with all 15,950 continuous, 15,927 nine-point, and 15,754 left-edge
+certified held-out endpoint comparisons. The reported round counts cover
+the propagation stage. End-to-end latency also depends on certification
+and cache construction costs.
+
+\section{Changing the precision of stored encoder scores}
+
+\begin{table}[!t]
+\centering
+\caption{Guaranteed held-out invariance over the entire validation band
+under a uniform entrywise score error. Coverage is over all 131,072
+held-out decisions. The bit budget is for a code representing one
+stored score, before packing or decode overhead.}\label{tab:quantization}
+\studytableformat
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{.29\columnwidth}*{3}{Y}@{}}
+\toprule
+\rowcolor{studyTableHead}
+\textbf{Score format} & \textbf{Nominal step} & \textbf{Certified labels} & \textbf{Coverage (\%)} \\
+Original scores & 0 & 121,071 & 92.37 \\
+\rowcolor{studyTableFocus}
+8-bit code & $1/255$ & 118,310 & \textbf{90.26} \\
+6-bit code & $1/63$  & 110,586 & 84.37 \\
+4-bit code & $1/15$  &  84,544 & 64.50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An encoder and a propagation service can exchange a frozen score array
+whose entries are integer codes. We certify the original labels for all
+score arrays within the quantizer's error budget, while allowing the
+propagation strength to vary throughout the same validation-selected
+band. Array entries are quantized independently without normalization.
+The guarantee also covers a score refresh with the same error bound on
+each entry and the same node and class indexing.
+
+\begin{proposition}[Uniform score perturbation]\label{prop:quant}
+If $\|\widetilde X-X\|_\infty\le\epsilon$ and every pairwise margin of
+candidate class $c$ is strictly above $2\epsilon$ throughout $I$,
+then $c$ is the unique winning class for $\Diff_t(\widetilde X)$ at
+the audited node for every $t\in I$.
+\end{proposition}
+\begin{proof}
+For each $t\in[0,1)$, the operator
+$\Diff_t=(1-t)\sum_{k\ge0}t^kP^k$ is row stochastic. Thus a single
+diffused score changes by at most $\epsilon$. A difference of two
+scores changes by at most $2\epsilon$. The original lower bounds
+therefore give strictly positive margins after the perturbation.
+\end{proof}
+
+For $q=2^b-1$, the encoder multiplies a stored score by $q$, rounds to
+the nearest integer, and the decoder divides the code by $q$. In
+exact arithmetic, the absolute error is at most $1/(2q)$. In binary64,
+the multiplication contributes at most $qu$ to the pre-round product,
+and division contributes at most $u$ to the decoded score. These
+normal-range bounds also cover a subnormal input, since multiplying
+by $q\ge1$ and dividing the nonnegative integer code both have absolute
+rounding errors below the respective bounds. The audit consequently
+requires padded margins strictly greater than
+$\operatorname{nextup}(1/q+8u)$, which also covers arithmetic in the
+threshold. We intersect each coarser budget's certified set with the
+preceding finer budget's certified set to report nested coverage.
+
+An 8-bit code preserves certifiable labels for 90.26\% of held-out
+decisions over the whole selected band (Table~\ref{tab:quantization}).
+The decrease from the nominal audit is 2.11 points (95\% split-block
+interval $[1.97,2.25]$). The 4-bit error budget leaves a much larger
+uncertified fraction. For uncertified entries a deployment can retain
+full precision or use a separate audit of the particular decoded
+array. The table certifies agreement with the original classifier.
+Whether that agreed label is correct depends on the original model.
+
+\subsection{Auditing the actual decoded array}
+
+\begin{table}[!t]
+\centering
+\caption{Certification of the decoded arrays. Counts are restricted to
+the 121,071 decisions certified on the original scores. A witnessed
+change has an explicit parameter value at which the decoded classifier
+loses the original label.}\label{tab:decoded}
+\studytableformat
+\begin{tabularx}{\columnwidth}{@{}l*{4}{Y}@{}}
+\toprule
+\rowcolor{studyTableHead}
+\textbf{Code} & \textbf{Uniform audit} & \textbf{Either audit}
+       & \textbf{Changes} & \textbf{No verdict} \\
+\rowcolor{studyTableFocus}
+8-bit & 118,310 & \textbf{120,901} & 152 & 18 \\
+6-bit & 110,586 & \textbf{120,442} & 560 & 69 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The uniform audit covers all arrays in an error budget. When a service
+has the specific byte array it plans to use, it can also certify that
+array directly. We rebuild the rounded history for the decoded 8-bit
+and 6-bit scores. For each label certified on the original array, we
+ask whether the same label is certified over the complete band on
+the decoded array. We accept when either the uniform audit or the
+decoded-array audit proves agreement. The same point-witness rule
+identifies a change when the original label loses on the decoded array
+at some strength. This check is specific to the audited array, so a
+different encoding requires its own direct audit or a uniform guarantee.
+
+The decoded-array audit recovers 2,591 additional certificates at 8 bits
+and 9,856 at 6 bits, about 94\% of the decisions withheld by the
+uniform guard among those stable on the original scores
+(Table~\ref{tab:decoded}). Over all held-out decisions the gains are
+$1.98$ points (95\% split-block interval $[1.84,2.12]$) and $7.52$
+points ($[7.09,7.96]$), respectively. The 152 and 560 witnessed
+changes give the maintainer concrete cases that need a different
+storage or propagation choice to preserve the original label.
+
+\section{Independent checks and scope}
+
+\paragraph{Independent point checks.}
+For one seed from each graph--encoder pair, an independent sparse
+linear solver recomputes the restart solution at the band endpoints
+and the midpoint of the cell with the lowest held-out accuracy floor.
+Coincident strengths are checked once. We solve for both the original
+scores and the actual decoded 8-bit array. For a computed solution
+$z$ with entries of magnitude at most two, row stochasticity gives
+\[
+  \|z-\Diff_t(X)\|_\infty
+     \le \frac{\|(1-t)X-z+tPz\|_\infty}{1-t}.
+\]
+To enclose the numerator we add $64(\Delta+8)u$ to the computed
+residual norm and round upward, then divide by $1-t$ and round up.
+Indeed, each sparse row sum has absolute summand sum at most
+$2\Delta$, so the averaging error is at most
+$2\gamma_{\Delta+1}$ plus a subnormal allowance, where
+$\gamma_m=mu/(1-mu)$. The remaining scalar operations act on terms
+bounded in magnitude by two and fit within the same pad. The sampled
+values of $1-t$ are exactly representable. We accept a recomputed
+winner only if its lead exceeds twice the resulting score bound
+with an additional $8u$ for the computed difference. The solve
+required no walk histories or Bernstein coefficients.
+
+There were 46 distinct fit--strength pairs per representation. On the
+combined validation and held-out cohorts, all 65,739 original-score and
+65,655 decoded-score comparisons of independently separated winners
+against certified labels agreed. Every checked original-score accuracy
+was consistent with the corresponding cell enclosure. These point
+checks exercise the implementation. The interval claims follow from the
+margin bounds and Propositions~\ref{prop:floor} and~\ref{prop:quant}.
+
+\paragraph{Scope and uncertainty.}
+All accuracy guarantees concern labeled, fixed-node cohorts on the
+observed graphs. Population accuracy, graph edits, encoder retraining,
+and evolving class definitions call for separate evaluation. Our 95\%
+bootstrap intervals use 20,000 draws, resampling seed blocks within
+each graph and keeping both encoders paired. They summarize split-level
+sensitivity on these graphs while grouping decisions that share a split.
+
+\section*{Use of AI}
+OpenAI Codex assisted in deriving the supplementary bounds,
+implementing and running the experiments, analyzing results, and
+drafting this appendix. The recorded outputs support author review
+of the calculations and reported results.
+
+\end{document}

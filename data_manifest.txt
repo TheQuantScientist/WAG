@@ -1,0 +1,8 @@
+068e22d90c3849b4057dfb05851741428992af058efcd4e7ebb4186f3d581de2  cora.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/cora.npz
+280278b21b434c047922e8389518861416fb3ad39389c27865ff0e6bbb0aaab7  citeseer.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/citeseer.npz
+94c7448837e36aaaf55070bc5d098d7b79d2a49a28b52b5060151a73f04b67a0  pubmed.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/pubmed.npz
+bdb1feb8e6ff42ee44024b04479145029c563fd42fc31bff80af20887ba0439a  amazon_electronics_photo.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/amazon_electronics_photo.npz
+736ba1d9fd85eac2da83a5ad25c463f04b0031a6ca01563f90a7099d9e8ffb2c  amazon_electronics_computers.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/amazon_electronics_computers.npz
+933c745734e78908c7eb77172a673fee0503f30e26e5a99b36814d88534c42e3  ms_academic_cs.npz  https://raw.githubusercontent.com/shchur/gnn-benchmark/master/data/npz/ms_academic_cs.npz
+4c3a3e3b9d9f6cba0fede4625a00aad8c5721c1a36ed771367f446763241c7dd  amazon_ratings.npz  https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/main/data/amazon_ratings.npz
+a58ba741d123bf892fe5c872138d07463d75a2e9012360b8dd78ac2d4766d428  roman_empire.npz  https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/main/data/roman_empire.npz
