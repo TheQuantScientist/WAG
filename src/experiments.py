@@ -23,7 +23,7 @@ from sklearn.preprocessing import normalize
 
 from certificate import WalkHistory, certify, grid_witness
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATASETS = (
     "cora", "citeseer", "pubmed", "amazon_electronics_photo", "amazon_electronics_computers",
     "ms_academic_cs", "amazon_ratings", "roman_empire",

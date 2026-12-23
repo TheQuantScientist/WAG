@@ -3,8 +3,4 @@ __pycache__/
 data/
 *_run.log
 results/local/
-paper/*.aux
-paper/*.log
-paper/*.bbl
-paper/*.blg
-paper/*.out
+paper/

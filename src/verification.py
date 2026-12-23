@@ -18,7 +18,7 @@ from scipy.sparse import coo_matrix, csr_matrix
 
 from certificate import WalkHistory, certify, grid_witness
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def poly_add(a, b):
