@@ -1,17 +1,16 @@
 <div align="center">
 
-# WAG
+# When Are Graph Diffusion Predictions Invariant?
 
-**When Are Graph Diffusion Predictions Invariant?**  
-Sharp Limits and Continuous Certificates
+### Sharp Limits and Continuous Certificates
 
 [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [Reproduce](#reproduce) · [Code and data](#code-and-data)
 
-<img src="docs/wag-architecture.png" alt="The WAG workflow fixes a graph and reference labels, caches sparse walks, rebases the diffusion to bound pairwise margins, then certifies invariance, verifies a change, or reports an unresolved interval." width="100%">
+<img src="docs/wag-architecture.png" alt="The workflow fixes a graph and reference labels, caches sparse walks, rebases the diffusion to bound pairwise margins, then certifies invariance, verifies a change, or reports an unresolved interval." width="100%">
 
 </div>
 
-WAG checks **whether a node keeps its reference label throughout an interval of propagation strengths**. It certifies strict invariance with rounded pairwise margin bounds, returns a strength at which another class wins, or reports an unresolved decision. One sparse walk cache supports multiple interval queries.
+The auditor checks **whether a node keeps its reference label throughout an interval of propagation strengths**. It certifies strict invariance with rounded pairwise margin bounds, returns a strength at which another class wins, or reports an unresolved decision. One sparse walk cache supports multiple interval queries.
 
 ## Quick start
 
